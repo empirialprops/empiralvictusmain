@@ -26,6 +26,7 @@ export const DEFAULT_OFFER_POSTER: OfferPosterConfig = {
   couponCode: "ANURAJ",
   buttonText: "Claim 80% Discount & Buy Challenge",
   buttonLink: "https://app.fundedfuturesfamily.com/affiliation/?ref_code=ebf4f4f2-30a0-4067-bdc7-396dca6c5258",
+  posterImageUrl: "/__l5e/assets-v1/37a5ad96-0799-4c89-b76a-bc81ab996489/original-2124795473801213245.jpg",
   benefits: [
     "Payout Protection Guarantee",
     "Special Accounts (100% OFF)",

@@ -22,7 +22,7 @@ export function getOrganizationSchema() {
     name: 'EMPIRIAL',
     alternateName: 'EMPIRIAL 2.0',
     url: 'https://www.empirialprops.com',
-    logo: 'https://www.empirialprops.com/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/favicon.ico',
+    logo: 'https://www.empirialprops.com/__l5e/assets-v1/5608149d-b571-4f26-8063-1da1685c59c7/empirial-dark-logo.png',
     description: 'Independent proprietary trading intelligence matrix, prop firm comparison engine, and verified payout audit desk.',
     sameAs: [
       'https://www.instagram.com/anuraj_fx',
@@ -160,7 +160,7 @@ export function getArticleSchema(post: BlogPost) {
       name: 'EMPIRIAL',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.empirialprops.com/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/favicon.ico',
+        url: 'https://www.empirialprops.com/__l5e/assets-v1/5608149d-b571-4f26-8063-1da1685c59c7/empirial-dark-logo.png',
       },
     },
     mainEntityOfPage: {

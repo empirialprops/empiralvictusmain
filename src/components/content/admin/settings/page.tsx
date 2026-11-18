@@ -30,7 +30,7 @@ export default function AdminSettingsPage() {
 
   const [logoDark, setLogoDark] = useState('/__l5e/assets-v1/6239cd14-e0fd-4226-b69d-44313547bbeb/empirial-trident-dark.png');
   const [logoLight, setLogoLight] = useState('/__l5e/assets-v1/761c0ed6-ee98-4fad-ae70-0f090aeb2bcf/original-4202107384542351130.png');
-  const [favicon, setFavicon] = useState('/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/favicon.ico');
+  const [favicon, setFavicon] = useState('/favicon.svg');
 
   const [maintenance, setMaintenance] = useState(false);
   const [eventPopup, setEventPopup] = useState(true);
@@ -90,7 +90,7 @@ export default function AdminSettingsPage() {
           setLinkedinUrl(storedSocials.linkedinUrl || '');
           setLogoDark(settings.logoDarkUrl || '/__l5e/assets-v1/6239cd14-e0fd-4226-b69d-44313547bbeb/empirial-trident-dark.png');
           setLogoLight(settings.logoLightUrl || '/__l5e/assets-v1/761c0ed6-ee98-4fad-ae70-0f090aeb2bcf/original-4202107384542351130.png');
-          setFavicon(settings.faviconUrl || '/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/favicon.ico');
+          setFavicon(settings.faviconUrl || '/favicon.svg');
           setMaintenance(settings.maintenanceMode ?? false);
           setEventPopup(settings.eventPopupEnabled ?? true);
 

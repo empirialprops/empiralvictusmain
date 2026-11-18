@@ -30,6 +30,7 @@ import { getChallenges, getFirms, getReviews } from '@/lib/firebase/services';
 import { getStoredFirms } from '@/lib/utils/firms-store';
 import { calculateFirmMetrics } from '@/lib/utils/rating-calculator';
 import { InFeedAdCard } from '@/components/ads/in-feed-ad-card';
+import { availableImageUrl } from '@/lib/compat/available-image-url';
 
 // Map firm IDs to authentic uploaded local logo assets in /logos/
 const FIRM_LOGOS: Record<string, string> = {
@@ -44,11 +45,10 @@ const FIRM_LOGOS: Record<string, string> = {
   'goat-funded-trader': '/__l5e/assets-v1/f693b330-1d08-46fd-b44f-ac6edd54b600/original-8085568664727708697.svg',
   'sure-leverage': '/__l5e/assets-v1/e1caa153-ade1-4ea5-bd52-51f7508207bd/original-5820029910102554696.jpg',
   'sure-leverage-funding': '/__l5e/assets-v1/e1caa153-ade1-4ea5-bd52-51f7508207bd/original-5820029910102554696.jpg',
-  'my-funded-fx': '/logos/mff.svg',
   'ftmo': '/__l5e/assets-v1/b0b2305e-f001-4546-8a86-a511f7c42877/original-2335379154831949260.svg',
-  'the-5ers': '/logos/5ers.svg',
-  'the5ers': '/logos/5ers.svg',
-  'funding-pips': '/logos/fundingpips.svg',
+  'the-5ers': '/__l5e/assets-v1/c61b1070-5885-440b-b0ea-57ae81fb58c0/original-8161235633181626412.svg',
+  'the5ers': '/__l5e/assets-v1/c61b1070-5885-440b-b0ea-57ae81fb58c0/original-8161235633181626412.svg',
+  'funding-pips': '/__l5e/assets-v1/2fcc7707-6f33-4982-9d7b-082d22a8a254/original-3456841279636091503.svg',
   'topstep': '/__l5e/assets-v1/66666430-59a1-41f8-bf17-9ba0c0b7ec88/original-4452763015978177258.svg',
   'apex': '/__l5e/assets-v1/399ac5d6-3d5f-48ed-8d35-d40e22cd9773/apex.svg',
   'apex-trader-funding': '/__l5e/assets-v1/399ac5d6-3d5f-48ed-8d35-d40e22cd9773/apex.svg',
@@ -689,7 +689,7 @@ export function ChallengesClient() {
                       review_count: ch.review_count || 125,
                     };
                     const firmMetrics = calculateFirmMetrics(matchedFirm as any, allReviews);
-                    const firmLogoSrc = FIRM_LOGOS[ch.firm_id] || ch.firm_logo || '/__l5e/assets-v1/c8946dc8-e303-4a19-9a42-c963eebf2137/nys.webp';
+                    const firmLogoSrc = availableImageUrl(FIRM_LOGOS[ch.firm_id] || ch.firm_logo);
                     const ratingVal = firmMetrics.rating;
                     const reviewCountVal = firmMetrics.reviewCount;
 
@@ -718,11 +718,13 @@ export function ChallengesClient() {
                             {/* 1. Firm Logo & Name with Likes/Reviews Tab below */}
                             <div className="col-span-3 flex items-center gap-3">
                               <div className="shrink-0 w-11 h-11 rounded-lg bg-white/60 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-center p-1 overflow-hidden">
-                                <img
-                                  src={firmLogoSrc}
-                                  alt={ch.firm_name}
-                                  className="h-8 w-auto max-w-[40px] object-contain rounded-md"
-                                />
+                                {firmLogoSrc ? (
+                                  <img
+                                    src={firmLogoSrc}
+                                    alt={ch.firm_name}
+                                    className="h-8 w-auto max-w-[40px] object-contain rounded-md"
+                                  />
+                                ) : null}
                               </div>
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
@@ -866,11 +868,13 @@ export function ChallengesClient() {
                             <div className="flex items-start justify-between">
                               <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 rounded-lg bg-white/60 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-center p-1">
-                                  <img
-                                    src={firmLogoSrc}
-                                    alt={ch.firm_name}
-                                    className="h-7 w-auto object-contain rounded-md"
-                                  />
+                                  {firmLogoSrc ? (
+                                    <img
+                                      src={firmLogoSrc}
+                                      alt={ch.firm_name}
+                                      className="h-7 w-auto object-contain rounded-md"
+                                    />
+                                  ) : null}
                                 </div>
                                 <div>
                                   <div className="flex items-center gap-1.5">

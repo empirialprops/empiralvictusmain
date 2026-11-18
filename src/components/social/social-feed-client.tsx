@@ -333,7 +333,7 @@ export function SocialFeedClient() {
                   {/* Big Firm Logo */}
                   <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shrink-0">
                     <Image
-                      src="/logos/shark.png"
+                      src="/__l5e/assets-v1/e810df0d-3973-4278-81f0-0e34b2d58323/original-172386154338779018.webp"
                       alt="Shark Funded"
                       fill
                       className="object-cover"
@@ -395,7 +395,7 @@ export function SocialFeedClient() {
                   id: 'author-firm-shark',
                   name: 'Shark Funded Official',
                   handle: '@sharkfunded',
-                  avatar: '/logos/shark.png',
+                  avatar: '/__l5e/assets-v1/e810df0d-3973-4278-81f0-0e34b2d58323/original-172386154338779018.webp',
                   badge: 'Prop Firm Official',
                 },
               ].map((creator) => {

@@ -111,7 +111,7 @@ export default function AdminAdvertisementsPage() {
         ...p,
         firmId: undefined,
         firmName: 'EMPIRIAL',
-        logoUrl: '/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/__l5e/assets-v1/ca488225-3311-459c-bfce-cb9edd309303/favicon.ico',
+        logoUrl: '/__l5e/assets-v1/6239cd14-e0fd-4226-b69d-44313547bbeb/empirial-trident-dark.png',
       }));
       return;
     }

@@ -77,11 +77,11 @@ Stay disciplined and preserve your daily floor!`,
     author_id: 'author-firm-3',
     author_name: 'Alpha Capital Group',
     author_handle: '@alphacapital',
-    author_avatar: '/logos/alpha.png',
+    author_avatar: '/__l5e/assets-v1/3be0eac6-f912-4f3f-8c5f-dca706baa846/alpha-capital.png',
     is_verified: true,
     author_role: 'firm',
     firm_badge: 'Prop Firm Official',
-    firm_logo: '/logos/alpha.png',
+    firm_logo: '/__l5e/assets-v1/3be0eac6-f912-4f3f-8c5f-dca706baa846/alpha-capital.png',
     content: `🔥 **Zero Commissions on US30 & NAS100 cTrader Evaluation**
 
 All Alpha Pro 2-Step evaluations now feature **0.0 pip raw spreads** and **$0 commission fees** across major indices during London & New York session crossovers.
