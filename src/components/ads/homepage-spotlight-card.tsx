@@ -15,8 +15,9 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { AdvertisementConfig } from '@/lib/types/advertisement';
-import { getStoredAdConfig, DEFAULT_AD_CONFIG } from '@/lib/utils/ad-store';
+import { getStoredAdConfig, DEFAULT_AD_CONFIG, sanitizeAdImages } from '@/lib/utils/ad-store';
 import { subscribeToAdvertisement } from '@/lib/firebase/services';
+import { availableImageUrl } from '@/lib/compat/available-image-url';
 
 export function HomepageSpotlightCard({
   forceConfig,
@@ -28,7 +29,7 @@ export function HomepageSpotlightCard({
 
   useEffect(() => {
     if (forceConfig) {
-      setAdConfig(forceConfig);
+      setAdConfig(sanitizeAdImages(forceConfig));
       return;
     }
 
@@ -37,12 +38,12 @@ export function HomepageSpotlightCard({
 
     const unsubscribe = subscribeToAdvertisement((remote) => {
       if (!isMounted || !remote) return;
-      setAdConfig({ ...DEFAULT_AD_CONFIG, ...remote });
+      setAdConfig(sanitizeAdImages({ ...DEFAULT_AD_CONFIG, ...remote }));
     });
 
     const handleLocal = (e: any) => {
       if (!isMounted || !e.detail) return;
-      setAdConfig(e.detail as AdvertisementConfig);
+      setAdConfig(sanitizeAdImages(e.detail as AdvertisementConfig));
     };
     window.addEventListener('empirial-ad-changed', handleLocal as EventListener);
 
@@ -66,34 +67,13 @@ export function HomepageSpotlightCard({
   if (!adConfig.enabled && !forceConfig) return null;
   if (!adConfig.showSpotlightCard && !forceConfig) return null;
 
-  const isEmpirial =
-    adConfig.useEmpirialLogo ||
-    adConfig.firmName?.toLowerCase() === 'empirial' ||
-    adConfig.logoUrl?.includes('empirial');
-
   const renderGraphic = () => {
-    if (isEmpirial) {
-      return (
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700/80 flex items-center justify-center p-2.5 overflow-hidden shadow-xs shrink-0">
-          <img
-            src="/__l5e/assets-v1/6239cd14-e0fd-4226-b69d-44313547bbeb/empirial-trident-dark.png"
-            alt="EMPIRIAL"
-            className="hidden dark:block w-full h-full object-contain"
-          />
-          <img
-            src="/__l5e/assets-v1/761c0ed6-ee98-4fad-ae70-0f090aeb2bcf/original-4202107384542351130.png"
-            alt="EMPIRIAL"
-            className="block dark:hidden w-full h-full object-contain"
-          />
-        </div>
-      );
-    }
-
-    if (adConfig.logoUrl) {
+    const logoUrl = availableImageUrl(adConfig.logoUrl);
+    if (logoUrl) {
       return (
         <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700/80 flex items-center justify-center p-2 overflow-hidden shadow-xs shrink-0">
           <img
-            src={adConfig.logoUrl}
+            src={logoUrl}
             alt={adConfig.firmName || 'Spotlight'}
             className="w-full h-full object-contain"
           />
@@ -116,11 +96,7 @@ export function HomepageSpotlightCard({
     );
   };
 
-  let rawBg = adConfig.backgroundImageUrl || '/__l5e/assets-v1/5d32d149-1120-4ab6-bbcd-9f7e996dfb61/original-7626288515399729217.png';
-  if (rawBg === '/__l5e/assets-v1/cf93b30b-4e46-4b72-bc56-14c27b80d3d7/original-7203881048286487286.png') {
-    rawBg = '/__l5e/assets-v1/5d32d149-1120-4ab6-bbcd-9f7e996dfb61/original-7626288515399729217.png';
-  }
-  const bgImage = rawBg;
+  const bgImage = availableImageUrl(adConfig.backgroundImageUrl);
   const glassOpacity = (adConfig.glassOpacity ?? 20) / 100;
   const bgPos = adConfig.backgroundPosition || 'watermark-right';
   const maskFade = adConfig.backgroundMaskFade !== false;

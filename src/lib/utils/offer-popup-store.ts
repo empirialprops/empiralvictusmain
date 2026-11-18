@@ -1,3 +1,5 @@
+import { availableImageUrl } from '@/lib/compat/available-image-url';
+
 export interface OfferPosterConfig {
   enabled: boolean;
   layoutStructure: 'side-by-side' | 'stacked';
@@ -24,7 +26,6 @@ export const DEFAULT_OFFER_POSTER: OfferPosterConfig = {
   couponCode: "ANURAJ",
   buttonText: "Claim 80% Discount & Buy Challenge",
   buttonLink: "https://app.fundedfuturesfamily.com/affiliation/?ref_code=ebf4f4f2-30a0-4067-bdc7-396dca6c5258",
-  posterImageUrl: "/__l5e/assets-v1/37a5ad96-0799-4c89-b76a-bc81ab996489/original-2124795473801213245.jpg",
   benefits: [
     "Payout Protection Guarantee",
     "Special Accounts (100% OFF)",
@@ -97,10 +98,17 @@ export function getStoredOfferPoster(): OfferPosterConfig {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_OFFER_POSTER;
-    return { ...DEFAULT_OFFER_POSTER, ...JSON.parse(raw) };
+    return sanitizeOfferPosterImage({ ...DEFAULT_OFFER_POSTER, ...JSON.parse(raw) });
   } catch {
     return DEFAULT_OFFER_POSTER;
   }
+}
+
+export function sanitizeOfferPosterImage(config: OfferPosterConfig): OfferPosterConfig {
+  return {
+    ...config,
+    posterImageUrl: availableImageUrl(config.posterImageUrl),
+  };
 }
 
 /**
@@ -112,10 +120,10 @@ export async function fetchOfferPoster(): Promise<OfferPosterConfig> {
     const { getSiteSettings } = await import('@/lib/firebase/services');
     const settings = await getSiteSettings();
     if (settings && settings.offerPoster) {
-      const liveConfig: OfferPosterConfig = {
+      const liveConfig = sanitizeOfferPosterImage({
         ...DEFAULT_OFFER_POSTER,
         ...settings.offerPoster,
-      };
+      });
       if (typeof window !== 'undefined') {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(liveConfig));
@@ -134,10 +142,10 @@ export async function fetchOfferPoster(): Promise<OfferPosterConfig> {
  * and syncs directly to Firestore siteSettings with awaitable Promise.
  */
 export async function saveOfferPoster(config: OfferPosterConfig): Promise<OfferPosterConfig> {
-  const configWithTimestamp: OfferPosterConfig = {
+  const configWithTimestamp: OfferPosterConfig = sanitizeOfferPosterImage({
     ...config,
     updatedAt: Date.now(),
-  };
+  });
 
   if (typeof window !== "undefined") {
     try {

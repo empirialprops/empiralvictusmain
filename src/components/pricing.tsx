@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "@/lib/compat/navigation";
 import { ExternalLink } from "lucide-react";
 import { getPricingPlans } from "@/lib/firebase/services";
+import { availableImageUrl } from "@/lib/compat/available-image-url";
 
 export default function Pricing() {
   const router = useRouter();
@@ -172,7 +173,10 @@ export default function Pricing() {
 
       <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3 md:gap-6 lg:gap-8 items-stretch">
         {firms.slice(0, 3).map((firm, index) => {
-          const logoSrc = firm.logo || firm.logo_url || firm.image || "/__l5e/assets-v1/c8946dc8-e303-4a19-9a42-c963eebf2137/nys.webp";
+          const logoSrc =
+            availableImageUrl(firm.logo) ??
+            availableImageUrl(firm.logo_url) ??
+            availableImageUrl(firm.image);
           return (
             <motion.div
               key={firm.id || index}
@@ -208,11 +212,13 @@ export default function Pricing() {
 
                     {/* Logo - Slightly Larger with rounded-md edges */}
                     <div className="my-2.5 flex items-center justify-center h-12 w-full">
-                      <img
-                        src={logoSrc}
-                        alt={firm.name}
-                        className="h-11 sm:h-12 w-auto max-w-[140px] sm:max-w-[160px] object-contain rounded-md"
-                      />
+                      {logoSrc && (
+                        <img
+                          src={logoSrc}
+                          alt={firm.name}
+                          className="h-11 sm:h-12 w-auto max-w-[140px] sm:max-w-[160px] object-contain rounded-md"
+                        />
+                      )}
                     </div>
 
                     {/* Review Button */}

@@ -10,6 +10,7 @@ import {
 
 import { useState, useEffect } from "react";
 import { getPartnerLogos } from "@/lib/firebase/services";
+import { availableImageUrl } from "@/lib/compat/available-image-url";
 
 export default function Partners() {
   const verifiedFirms = [
@@ -135,14 +136,18 @@ export default function Partners() {
                       firm.shape
                     )}`}
                   >
-                    <img
-                      src={firm.logo}
-                      alt={`${firm.name} logo`}
-                      loading="lazy"
-                      className={`w-auto object-contain transition-transform duration-200 hover:scale-105 ${getSizeClass(
-                        firm.size
-                      )} ${getShapeClass(firm.shape)}`}
-                    />
+                    {availableImageUrl(firm.logo) ? (
+                      <img
+                        src={availableImageUrl(firm.logo)}
+                        alt={`${firm.name} logo`}
+                        loading="lazy"
+                        className={`w-auto object-contain transition-transform duration-200 hover:scale-105 ${getSizeClass(
+                          firm.size
+                        )} ${getShapeClass(firm.shape)}`}
+                      />
+                    ) : (
+                      <span className="text-xs font-medium text-muted-foreground">{firm.name}</span>
+                    )}
                   </motion.div>
                 </div>
               </TooltipTrigger>

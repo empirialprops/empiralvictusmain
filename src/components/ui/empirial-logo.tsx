@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "@/lib/compat/link";
 import { getSiteSettings } from "@/lib/firebase/services";
+import { availableImageUrl } from "@/lib/compat/available-image-url";
 
 interface EmpirialLogoProps {
   height?: number | string; // Height of the logo PNG in pixels or CSS units
@@ -44,24 +45,31 @@ export const EmpirialLogo: React.FC<EmpirialLogoProps> = ({
     loadLogo();
   }, []);
 
+  const logoDarkUrl = availableImageUrl(logoSettings.logoDark);
+  const logoLightUrl = availableImageUrl(logoSettings.logoLight);
+
   const content = (
     <div className={`inline-flex items-center gap-2.5 group select-none ${className}`}>
       {/* Transparent PNG Logo Element - 1st Image (White Trident) for Dark/Black Theme, 2nd Image (Black Trident) for Light/White Theme */}
       <div className="relative shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
         {/* 1st Image PNG Logo (Black Theme: White Trident with Transparent Background) */}
-        <img
-          src={logoSettings.logoDark}
-          alt={`${logoSettings.brandName} Logo`}
-          className="hidden dark:block object-contain"
-          style={{ height: hDim, width: "auto" }}
-        />
+        {logoDarkUrl && (
+          <img
+            src={logoDarkUrl}
+            alt={`${logoSettings.brandName} Logo`}
+            className="hidden dark:block object-contain"
+            style={{ height: hDim, width: "auto" }}
+          />
+        )}
         {/* 2nd Image PNG Logo (White Theme: Black Trident with Transparent Background) */}
-        <img
-          src={logoSettings.logoLight}
-          alt={`${logoSettings.brandName} Logo`}
-          className="block dark:hidden object-contain"
-          style={{ height: hDim, width: "auto" }}
-        />
+        {logoLightUrl && (
+          <img
+            src={logoLightUrl}
+            alt={`${logoSettings.brandName} Logo`}
+            className="block dark:hidden object-contain"
+            style={{ height: hDim, width: "auto" }}
+          />
+        )}
       </div>
 
       {showText && (

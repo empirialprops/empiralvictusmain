@@ -4,11 +4,13 @@ import React, { useState, useEffect } from 'react';
 import { usePathname } from '@/lib/compat/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sparkles, Tag, ArrowRight, Check, Copy } from 'lucide-react';
+import { availableImageUrl } from '@/lib/compat/available-image-url';
 import {
   OfferPosterConfig,
   getStoredOfferPoster,
   fetchOfferPoster,
   DEFAULT_OFFER_POSTER,
+  sanitizeOfferPosterImage,
 } from '@/lib/utils/offer-popup-store';
 
 const SEEN_POSTER_VERSION_KEY = 'empirial_offer_poster_seen_version';
@@ -18,6 +20,7 @@ export function OfferPosterModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [config, setConfig] = useState<OfferPosterConfig>(DEFAULT_OFFER_POSTER);
   const [copied, setCopied] = useState(false);
+  const posterImageUrl = availableImageUrl(config.posterImageUrl);
 
   useEffect(() => {
     if (pathname?.startsWith('/admin')) return;
@@ -47,10 +50,11 @@ export function OfferPosterModal() {
     // 2. Fetch live config from Firestore on initial mount to guarantee freshest cloud settings
     fetchOfferPoster().then((liveConfig) => {
       if (!isMounted || !liveConfig) return;
-      setConfig(liveConfig);
-      if (!liveConfig.enabled) {
+      const safeConfig = sanitizeOfferPosterImage(liveConfig);
+      setConfig(safeConfig);
+      if (!safeConfig.enabled) {
         setIsOpen(false);
-      } else if (!hasSeenThisPoster(liveConfig)) {
+      } else if (!hasSeenThisPoster(safeConfig)) {
         setIsOpen(true);
       }
     }).catch(() => {});
@@ -58,7 +62,7 @@ export function OfferPosterModal() {
     // 3. Custom local browser event listener (for instant updates within same browser / tabs)
     const handleConfigChange = (e: any) => {
       if (!isMounted || !e.detail) return;
-      const updated = e.detail as OfferPosterConfig;
+      const updated = sanitizeOfferPosterImage(e.detail as OfferPosterConfig);
       setConfig(updated);
       if (!updated.enabled) {
         setIsOpen(false);
@@ -75,10 +79,10 @@ export function OfferPosterModal() {
       unsubFirestore = subscribeToOfferPoster((remoteConfig) => {
         if (!isMounted || !remoteConfig) return;
 
-        const liveConfig: OfferPosterConfig = {
+        const liveConfig = sanitizeOfferPosterImage({
           ...DEFAULT_OFFER_POSTER,
           ...remoteConfig,
-        };
+        });
 
         // Cache locally for instant next loads
         try {
@@ -189,11 +193,11 @@ export function OfferPosterModal() {
           {!isStacked ? (
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
               {/* Left Column: Poster Graphic (Capped on mobile to keep actions above fold) */}
-              {config.posterImageUrl && (
+              {posterImageUrl && (
                 <div className="md:col-span-5 lg:md:col-span-6 flex justify-center">
                   <div className="relative w-full max-w-[220px] sm:max-w-[280px] md:max-w-none rounded-2xl overflow-hidden border-2 border-zinc-200 dark:border-zinc-800 shadow-xl bg-zinc-950 flex items-center justify-center">
                     <img
-                      src={config.posterImageUrl}
+                      src={posterImageUrl}
                       alt={config.title}
                       className="w-full h-auto object-cover max-h-[220px] sm:max-h-[300px] md:max-h-[500px] rounded-2xl"
                     />
@@ -202,7 +206,7 @@ export function OfferPosterModal() {
               )}
 
               {/* Right Column: Copy, Code, Benefits & Actions */}
-              <div className={`${config.posterImageUrl ? 'md:col-span-7 lg:col-span-6' : 'md:col-span-12'} space-y-3 sm:space-y-4 text-left`}>
+              <div className={`${posterImageUrl ? 'md:col-span-7 lg:col-span-6' : 'md:col-span-12'} space-y-3 sm:space-y-4 text-left`}>
                 <div className="space-y-1 sm:space-y-1.5">
                   <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-foreground leading-tight">
                     {config.title}
@@ -293,11 +297,11 @@ export function OfferPosterModal() {
             /* STRUCTURE 2: STACKED (Centered portrait poster top, details below) */
             <div className="space-y-4 sm:space-y-5 text-center">
               {/* Centered Portrait Poster */}
-              {config.posterImageUrl && (
+              {posterImageUrl && (
                 <div className="flex justify-center">
                   <div className="relative w-full max-w-[220px] sm:max-w-[320px] md:max-w-[420px] rounded-2xl overflow-hidden border-2 border-zinc-200 dark:border-zinc-800 shadow-xl bg-zinc-950 flex items-center justify-center">
                     <img
-                      src={config.posterImageUrl}
+                      src={posterImageUrl}
                       alt={config.title}
                       className="w-full h-auto object-cover max-h-[200px] sm:max-h-[280px] md:max-h-[440px] rounded-2xl"
                     />
