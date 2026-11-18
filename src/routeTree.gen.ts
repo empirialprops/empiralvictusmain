@@ -21,6 +21,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DealsRouteImport } from './routes/deals'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as FirmsRouteImport } from './routes/firms'
+import { Route as GiveawaysRouteImport } from './routes/giveaways'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -36,6 +37,7 @@ import { Route as AdminDealsRouteImport } from './routes/admin_.deals'
 import { Route as AdminEventsRouteImport } from './routes/admin_.events'
 import { Route as AdminFileSystemRouteImport } from './routes/admin_.file-system'
 import { Route as AdminFirmsRouteImport } from './routes/admin_.firms'
+import { Route as AdminGiveawaysRouteImport } from './routes/admin_.giveaways'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as AdminLogsRouteImport } from './routes/admin_.logs'
 import { Route as AdminMarketTickerRouteImport } from './routes/admin_.market-ticker'
@@ -51,7 +53,10 @@ import { Route as AdminSocialRouteImport } from './routes/admin_.social'
 import { Route as AdminSpreadsRouteImport } from './routes/admin_.spreads'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as FirmsSlugRouteImport } from './routes/firms_.$slug'
+import { Route as GiveawaysIdRouteImport } from './routes/giveaways_.$id'
+import { Route as GiveawaysEntriesRouteImport } from './routes/giveaways_.entries'
 import { Route as AdminChallengesBatchRouteImport } from './routes/admin_.challenges.batch'
+import { Route as AdminGiveawaysIdRouteImport } from './routes/admin_.giveaways_.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -111,6 +116,11 @@ const EventsRoute = EventsRouteImport.update({
 const FirmsRoute = FirmsRouteImport.update({
   id: '/firms',
   path: '/firms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiveawaysRoute = GiveawaysRouteImport.update({
+  id: '/giveaways',
+  path: '/giveaways',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -188,6 +198,11 @@ const AdminFirmsRoute = AdminFirmsRouteImport.update({
   path: '/admin/firms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminGiveawaysRoute = AdminGiveawaysRouteImport.update({
+  id: '/admin_/giveaways',
+  path: '/admin/giveaways',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin_/login',
   path: '/admin/login',
@@ -263,10 +278,25 @@ const FirmsSlugRoute = FirmsSlugRouteImport.update({
   path: '/firms/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GiveawaysIdRoute = GiveawaysIdRouteImport.update({
+  id: '/giveaways_/$id',
+  path: '/giveaways/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiveawaysEntriesRoute = GiveawaysEntriesRouteImport.update({
+  id: '/giveaways_/entries',
+  path: '/giveaways/entries',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminChallengesBatchRoute = AdminChallengesBatchRouteImport.update({
   id: '/batch',
   path: '/batch',
   getParentRoute: () => AdminChallengesRoute,
+} as any)
+const AdminGiveawaysIdRoute = AdminGiveawaysIdRouteImport.update({
+  id: '/admin_/giveaways_/$id',
+  path: '/admin/giveaways/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -282,6 +312,7 @@ export interface FileRoutesByFullPath {
   '/deals': typeof DealsRoute
   '/events': typeof EventsRoute
   '/firms': typeof FirmsRoute
+  '/giveaways': typeof GiveawaysRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/profile': typeof ProfileRoute
@@ -297,6 +328,7 @@ export interface FileRoutesByFullPath {
   '/admin/events': typeof AdminEventsRoute
   '/admin/file-system': typeof AdminFileSystemRoute
   '/admin/firms': typeof AdminFirmsRoute
+  '/admin/giveaways': typeof AdminGiveawaysRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/logs': typeof AdminLogsRoute
   '/admin/market-ticker': typeof AdminMarketTickerRoute
@@ -312,7 +344,10 @@ export interface FileRoutesByFullPath {
   '/admin/spreads': typeof AdminSpreadsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/firms/$slug': typeof FirmsSlugRoute
+  '/giveaways/$id': typeof GiveawaysIdRoute
+  '/giveaways/entries': typeof GiveawaysEntriesRoute
   '/admin/challenges/batch': typeof AdminChallengesBatchRoute
+  '/admin/giveaways/$id': typeof AdminGiveawaysIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -327,6 +362,7 @@ export interface FileRoutesByTo {
   '/deals': typeof DealsRoute
   '/events': typeof EventsRoute
   '/firms': typeof FirmsRoute
+  '/giveaways': typeof GiveawaysRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/profile': typeof ProfileRoute
@@ -342,6 +378,7 @@ export interface FileRoutesByTo {
   '/admin/events': typeof AdminEventsRoute
   '/admin/file-system': typeof AdminFileSystemRoute
   '/admin/firms': typeof AdminFirmsRoute
+  '/admin/giveaways': typeof AdminGiveawaysRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/logs': typeof AdminLogsRoute
   '/admin/market-ticker': typeof AdminMarketTickerRoute
@@ -357,7 +394,10 @@ export interface FileRoutesByTo {
   '/admin/spreads': typeof AdminSpreadsRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/firms/$slug': typeof FirmsSlugRoute
+  '/giveaways/$id': typeof GiveawaysIdRoute
+  '/giveaways/entries': typeof GiveawaysEntriesRoute
   '/admin/challenges/batch': typeof AdminChallengesBatchRoute
+  '/admin/giveaways/$id': typeof AdminGiveawaysIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -373,6 +413,7 @@ export interface FileRoutesById {
   '/deals': typeof DealsRoute
   '/events': typeof EventsRoute
   '/firms': typeof FirmsRoute
+  '/giveaways': typeof GiveawaysRoute
   '/pricing': typeof PricingRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/profile': typeof ProfileRoute
@@ -388,6 +429,7 @@ export interface FileRoutesById {
   '/admin_/events': typeof AdminEventsRoute
   '/admin_/file-system': typeof AdminFileSystemRoute
   '/admin_/firms': typeof AdminFirmsRoute
+  '/admin_/giveaways': typeof AdminGiveawaysRoute
   '/admin_/login': typeof AdminLoginRoute
   '/admin_/logs': typeof AdminLogsRoute
   '/admin_/market-ticker': typeof AdminMarketTickerRoute
@@ -403,7 +445,10 @@ export interface FileRoutesById {
   '/admin_/spreads': typeof AdminSpreadsRoute
   '/blog_/$slug': typeof BlogSlugRoute
   '/firms_/$slug': typeof FirmsSlugRoute
+  '/giveaways_/$id': typeof GiveawaysIdRoute
+  '/giveaways_/entries': typeof GiveawaysEntriesRoute
   '/admin_/challenges/batch': typeof AdminChallengesBatchRoute
+  '/admin_/giveaways_/$id': typeof AdminGiveawaysIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -420,6 +465,7 @@ export interface FileRouteTypes {
     | '/deals'
     | '/events'
     | '/firms'
+    | '/giveaways'
     | '/pricing'
     | '/privacy-policy'
     | '/profile'
@@ -435,6 +481,7 @@ export interface FileRouteTypes {
     | '/admin/events'
     | '/admin/file-system'
     | '/admin/firms'
+    | '/admin/giveaways'
     | '/admin/login'
     | '/admin/logs'
     | '/admin/market-ticker'
@@ -450,7 +497,10 @@ export interface FileRouteTypes {
     | '/admin/spreads'
     | '/blog/$slug'
     | '/firms/$slug'
+    | '/giveaways/$id'
+    | '/giveaways/entries'
     | '/admin/challenges/batch'
+    | '/admin/giveaways/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -465,6 +515,7 @@ export interface FileRouteTypes {
     | '/deals'
     | '/events'
     | '/firms'
+    | '/giveaways'
     | '/pricing'
     | '/privacy-policy'
     | '/profile'
@@ -480,6 +531,7 @@ export interface FileRouteTypes {
     | '/admin/events'
     | '/admin/file-system'
     | '/admin/firms'
+    | '/admin/giveaways'
     | '/admin/login'
     | '/admin/logs'
     | '/admin/market-ticker'
@@ -495,7 +547,10 @@ export interface FileRouteTypes {
     | '/admin/spreads'
     | '/blog/$slug'
     | '/firms/$slug'
+    | '/giveaways/$id'
+    | '/giveaways/entries'
     | '/admin/challenges/batch'
+    | '/admin/giveaways/$id'
   id:
     | '__root__'
     | '/'
@@ -510,6 +565,7 @@ export interface FileRouteTypes {
     | '/deals'
     | '/events'
     | '/firms'
+    | '/giveaways'
     | '/pricing'
     | '/privacy-policy'
     | '/profile'
@@ -525,6 +581,7 @@ export interface FileRouteTypes {
     | '/admin_/events'
     | '/admin_/file-system'
     | '/admin_/firms'
+    | '/admin_/giveaways'
     | '/admin_/login'
     | '/admin_/logs'
     | '/admin_/market-ticker'
@@ -540,7 +597,10 @@ export interface FileRouteTypes {
     | '/admin_/spreads'
     | '/blog_/$slug'
     | '/firms_/$slug'
+    | '/giveaways_/$id'
+    | '/giveaways_/entries'
     | '/admin_/challenges/batch'
+    | '/admin_/giveaways_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -556,6 +616,7 @@ export interface RootRouteChildren {
   DealsRoute: typeof DealsRoute
   EventsRoute: typeof EventsRoute
   FirmsRoute: typeof FirmsRoute
+  GiveawaysRoute: typeof GiveawaysRoute
   PricingRoute: typeof PricingRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProfileRoute: typeof ProfileRoute
@@ -571,6 +632,7 @@ export interface RootRouteChildren {
   AdminEventsRoute: typeof AdminEventsRoute
   AdminFileSystemRoute: typeof AdminFileSystemRoute
   AdminFirmsRoute: typeof AdminFirmsRoute
+  AdminGiveawaysRoute: typeof AdminGiveawaysRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AdminLogsRoute: typeof AdminLogsRoute
   AdminMarketTickerRoute: typeof AdminMarketTickerRoute
@@ -586,6 +648,9 @@ export interface RootRouteChildren {
   AdminSpreadsRoute: typeof AdminSpreadsRoute
   BlogSlugRoute: typeof BlogSlugRoute
   FirmsSlugRoute: typeof FirmsSlugRoute
+  GiveawaysIdRoute: typeof GiveawaysIdRoute
+  GiveawaysEntriesRoute: typeof GiveawaysEntriesRoute
+  AdminGiveawaysIdRoute: typeof AdminGiveawaysIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -672,6 +737,13 @@ declare module '@tanstack/react-router' {
       path: '/firms'
       fullPath: '/firms'
       preLoaderRoute: typeof FirmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/giveaways': {
+      id: '/giveaways'
+      path: '/giveaways'
+      fullPath: '/giveaways'
+      preLoaderRoute: typeof GiveawaysRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -779,6 +851,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFirmsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin_/giveaways': {
+      id: '/admin_/giveaways'
+      path: '/admin/giveaways'
+      fullPath: '/admin/giveaways'
+      preLoaderRoute: typeof AdminGiveawaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin_/login': {
       id: '/admin_/login'
       path: '/admin/login'
@@ -884,12 +963,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FirmsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/giveaways_/$id': {
+      id: '/giveaways_/$id'
+      path: '/giveaways/$id'
+      fullPath: '/giveaways/$id'
+      preLoaderRoute: typeof GiveawaysIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/giveaways_/entries': {
+      id: '/giveaways_/entries'
+      path: '/giveaways/entries'
+      fullPath: '/giveaways/entries'
+      preLoaderRoute: typeof GiveawaysEntriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin_/challenges/batch': {
       id: '/admin_/challenges/batch'
       path: '/batch'
       fullPath: '/admin/challenges/batch'
       preLoaderRoute: typeof AdminChallengesBatchRouteImport
       parentRoute: typeof AdminChallengesRoute
+    }
+    '/admin_/giveaways_/$id': {
+      id: '/admin_/giveaways_/$id'
+      path: '/admin/giveaways/$id'
+      fullPath: '/admin/giveaways/$id'
+      preLoaderRoute: typeof AdminGiveawaysIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -919,6 +1019,7 @@ const rootRouteChildren: RootRouteChildren = {
   DealsRoute: DealsRoute,
   EventsRoute: EventsRoute,
   FirmsRoute: FirmsRoute,
+  GiveawaysRoute: GiveawaysRoute,
   PricingRoute: PricingRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProfileRoute: ProfileRoute,
@@ -934,6 +1035,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminEventsRoute: AdminEventsRoute,
   AdminFileSystemRoute: AdminFileSystemRoute,
   AdminFirmsRoute: AdminFirmsRoute,
+  AdminGiveawaysRoute: AdminGiveawaysRoute,
   AdminLoginRoute: AdminLoginRoute,
   AdminLogsRoute: AdminLogsRoute,
   AdminMarketTickerRoute: AdminMarketTickerRoute,
@@ -949,6 +1051,9 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSpreadsRoute: AdminSpreadsRoute,
   BlogSlugRoute: BlogSlugRoute,
   FirmsSlugRoute: FirmsSlugRoute,
+  GiveawaysIdRoute: GiveawaysIdRoute,
+  GiveawaysEntriesRoute: GiveawaysEntriesRoute,
+  AdminGiveawaysIdRoute: AdminGiveawaysIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

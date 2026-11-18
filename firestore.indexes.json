@@ -1,0 +1,15 @@
+{
+  "indexes": [
+    { "collectionGroup": "giveaways", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "startAt", "order": "ASCENDING" }] },
+    { "collectionGroup": "entries", "queryScope": "COLLECTION_GROUP", "fields": [{ "fieldPath": "userId", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "entries", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "entries", "queryScope": "COLLECTION_GROUP", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }] },
+    { "collectionGroup": "socialVerifications", "queryScope": "COLLECTION_GROUP", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }] },
+    { "collectionGroup": "socialVerifications", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "uid", "order": "ASCENDING" }, { "fieldPath": "updatedAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "socialVerifications", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "updatedAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "winners", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "winnerNumber", "order": "ASCENDING" }] },
+    { "collectionGroup": "spinAudit", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "dmLogs", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "giveawayId", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] }
+  ],
+  "fieldOverrides": []
+}

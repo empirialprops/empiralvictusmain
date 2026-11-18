@@ -167,13 +167,14 @@ export function getStoredUser(): UserProfile | null {
   }
 }
 
-export function saveUser(user: UserProfile) {
+export function saveUser(user: UserProfile, options: { syncFirestore?: boolean } = {}) {
   if (typeof window === 'undefined') return;
   localStorage.setItem('empirial_user', JSON.stringify(user));
   localStorage.removeItem('empirial_logged_out');
   window.dispatchEvent(new CustomEvent('auth-changed', { detail: user }));
 
   // Asynchronously sync the user profile with Firestore in the background
+  if (options.syncFirestore === false) return;
   import('@/lib/firebase/config').then(({ db }) => {
     if (db) {
       import('firebase/firestore').then(({ doc, setDoc }) => {

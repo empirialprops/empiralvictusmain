@@ -1,0 +1,25 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+    function validProof() {
+      return request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|webp)|application/pdf');
+    }
+
+    match /giveaway-banners/{giveawayId}/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.size <= 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/(png|jpeg|webp)');
+    }
+    match /giveaway-proofs/{giveawayId}/{uid}/{fileName} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid && validProof();
+      allow update, delete: if false;
+    }
+
+    // Merge existing Storage paths and rules before deploying this file.
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}

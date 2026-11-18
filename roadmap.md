@@ -7,7 +7,9 @@
 - [x] Restore original logo files from the provided GitHub folder unchanged, preserving Firebase.
 - [x] Restore the remaining original image files from the complete public folder, unchanged.
 - [x] Replace obsolete logo names and bad browser-icon links with restored originals.
-- [ ] Add Firebase-backed giveaways, Discord authentication, entry verification, admin tools, and spin flow from prompt-5.
-- [ ] Add Firebase Functions configuration, Firestore/Storage rules, indexes, environment examples, and deployment instructions.
-- [ ] Hold Firebase profile/auth schema decisions until the user's answer to the profile question.
-- [ ] Pending: existing Firebase client settings, live Firestore records and access rules, Storage files, optional Sheets webhook, and secure server-enforced staff roles. Lovable Cloud was provisioned accidentally but is not used by app code; no removal control was available.
+- [x] Implement Firebase-backed giveaway pages, entry verification, administrator tools, and server-randomized draw experience from prompt-5.
+- [x] Document Firebase Functions setup, optional social OAuth fallback, and safe rules/index integration guidance.
+- [x] Add the server-selected spin wheel to the giveaway administrator detail view.
+- [x] Run web and Functions checks; keep production deployment pending review of existing Firebase rules and settings.
+- [ ] Hold profile-dependent Discord account linking until the user answers whether additional profile data is required.
+- [ ] Pending: existing Firebase client settings, live Firestore records and access rules, Storage files, optional Sheets webhook, first administrator claim, and a signed-in end-to-end giveaway check. Lovable Cloud was provisioned accidentally but is not used by app code; no removal control was available.

@@ -31,6 +31,7 @@ import {
   FileText,
   FolderUp,
   Megaphone,
+  Gift,
 } from 'lucide-react';
 
 interface AdminNavItem {
@@ -43,20 +44,16 @@ interface AdminNavItem {
 }
 
 const STAFF_ROLES = ['admin', 'super_admin', 'data_entry', 'reviews_support'];
+const CLAIM_GATED_ROUTES = ['/admin/giveaways'];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [currentUser, setCurrentUser] = useState<any>(() => {
-    const stored = getStoredUser();
-    return stored && STAFF_ROLES.includes(stored.role) ? stored : null;
-  });
-  const [loading, setLoading] = useState(() => {
-    const stored = getStoredUser();
-    return !(stored && STAFF_ROLES.includes(stored.role));
-  });
+  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
   const syncUserSession = useCallback(() => {
+    if (CLAIM_GATED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) return null;
     const storedUser = getStoredUser();
     if (storedUser && STAFF_ROLES.includes(storedUser.role)) {
       setCurrentUser(storedUser);
@@ -64,7 +61,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       return storedUser;
     }
     return null;
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     // 1. Check local stored session first
@@ -75,6 +72,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     // 2. Listen to custom auth events and storage events
     const handleAuthEvent = (e?: any) => {
+      if (CLAIM_GATED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) return;
       const updated = e?.detail || getStoredUser();
       if (updated && STAFF_ROLES.includes(updated.role)) {
         setCurrentUser(updated);
@@ -98,6 +96,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
         try {
+          if (CLAIM_GATED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) {
+            const token = await user.getIdTokenResult(true);
+            if (token.claims.admin !== true) {
+              setCurrentUser(null);
+              setLoading(false);
+              return;
+            }
+            const claimedAdmin = { ...user, role: 'admin' };
+            setCurrentUser(claimedAdmin);
+            setLoading(false);
+            return;
+          }
           if (db) {
             const adminDocRef = doc(db, 'admins', user.uid);
             try {
@@ -110,19 +120,23 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   setCurrentUser(null);
                   await signOut(auth);
                 }
-              } else if (user.email === 'admin@empirial.com' || user.email === 'admin@anurajfx.com') {
-                setCurrentUser({ ...user, role: 'admin' });
               } else {
-                setCurrentUser({ ...user, role: 'admin' });
+                setCurrentUser(null);
               }
             } catch (firestoreErr) {
-              setCurrentUser({ ...user, role: 'admin' });
+              console.error('Admin whitelist could not be checked.', firestoreErr);
+              setCurrentUser(null);
             }
           } else {
-            setCurrentUser({ ...user, role: 'admin' });
+            setCurrentUser(null);
           }
         } catch (err) {
           console.error('Error verifying whitelist:', err);
+          if (CLAIM_GATED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))) {
+            setCurrentUser(null);
+            setLoading(false);
+            return;
+          }
           const fallback = getStoredUser();
           if (fallback && STAFF_ROLES.includes(fallback.role)) {
             setCurrentUser(fallback);
@@ -131,12 +145,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           }
         }
       } else {
-        const fallback = getStoredUser();
-        if (fallback && STAFF_ROLES.includes(fallback.role)) {
-          setCurrentUser(fallback);
-        } else {
-          setCurrentUser(null);
-        }
+        setCurrentUser(null);
       }
       setLoading(false);
     });
@@ -157,6 +166,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { name: 'Discount Promo Deals', href: '/admin/deals', icon: Tag, roles: ['admin', 'super_admin', 'data_entry'], permission: 'manage_deals' },
     { name: 'Advertisements & Ads', href: '/admin/advertisements', icon: Megaphone, badge: 'Ads', roles: ['admin', 'super_admin', 'data_entry'], permission: 'manage_deals' },
     { name: 'Tournaments & Events', href: '/admin/events', icon: Calendar, roles: ['admin', 'super_admin', 'data_entry'], permission: 'manage_events' },
+    { name: 'Giveaways', href: '/admin/giveaways', icon: Gift, roles: ['admin', 'super_admin'] },
     { name: 'Spreads & Commission', href: '/admin/spreads', icon: Activity, roles: ['admin', 'super_admin', 'data_entry'], permission: 'manage_spreads' },
     { name: 'Market Ticker Feed', href: '/admin/market-ticker', icon: TrendingUp, roles: ['admin', 'super_admin', 'data_entry'] },
     { name: 'Reviews Moderation', href: '/admin/reviews', icon: Star, roles: ['admin', 'super_admin', 'reviews_support'], permission: 'manage_reviews' },
@@ -184,8 +194,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   // Route protection
   useEffect(() => {
     if (!loading) {
-      const activeUser = currentUser || getStoredUser();
-      const isStaff = activeUser && STAFF_ROLES.includes(activeUser.role);
+      const activeUser = currentUser;
+      const isClaimRoute = CLAIM_GATED_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+      const isStaff = Boolean(activeUser && STAFF_ROLES.includes(activeUser.role) && (!isClaimRoute || activeUser.role === 'admin'));
 
       if (!isStaff && pathname !== '/admin/login') {
         router.replace('/admin/login');

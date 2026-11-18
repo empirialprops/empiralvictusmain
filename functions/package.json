@@ -1,0 +1,26 @@
+{
+  "name": "empirial-giveaway-functions",
+  "private": true,
+  "main": "lib/index.js",
+  "engines": { "node": "22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test lib/validation.test.js lib/authorization.test.js",
+    "set-admin": "node scripts/set-admin.mjs",
+    "emulate": "npm run build && firebase emulators:start --only functions,firestore,storage",
+    "deploy:core": "npm run build && firebase deploy --only functions:giveaways:discordAuth,functions:giveaways:manageGiveaway,functions:giveaways:verifySocial,functions:giveaways:beginSocialOAuth,functions:giveaways:enterGiveaway,functions:giveaways:reviewSocialVerification,functions:giveaways:reviewTournamentEntry,functions:giveaways:spinWheel,functions:giveaways:confirmWinner,functions:giveaways:setWinnerContactStatus,functions:giveaways:sendDiscordDm,functions:giveaways:adminSetClaim,functions:giveaways:listAdminGiveawayLogs,functions:giveaways:getWinnerContactStatus,functions:giveaways:updateGiveawayStatus",
+    "deploy:email": "npm run build && firebase deploy --only functions:giveaways:sendWinnerEmail",
+    "deploy:social": "npm run build && firebase deploy --only functions:giveaways:socialAuthYoutube,functions:giveaways:socialAuthTwitch",
+    "deploy:optional": "npm run build && firebase deploy --only functions:giveaways:socialAuthYoutube,functions:giveaways:socialAuthTwitch,functions:giveaways:sendWinnerEmail",
+    "deploy": "npm run deploy:core"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.4.0",
+    "firebase-functions": "^6.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "typescript": "^5.8.3"
+  }
+}

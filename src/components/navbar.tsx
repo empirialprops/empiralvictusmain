@@ -25,6 +25,7 @@ import { AuthModal } from "@/components/auth-modal";
 import { LogoTridentE } from "@/components/ui/logo-trident-e";
 
 import { EmpirialLogo } from "@/components/ui/empirial-logo";
+import { consumeDiscordSession } from "@/lib/giveaways/firebase";
 
 export default function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -33,38 +34,9 @@ export default function NavBar() {
 
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    const discordMock = urlParams.get("discord_mock");
-    const discordToken = urlParams.get("discord_token");
-
-    if (discordMock) {
-      // Clean mock variables from the URL immediately
-      const newUrl = window.location.pathname + window.location.hash;
-      window.history.replaceState({}, document.title, newUrl);
-
-      const mockUid = urlParams.get("discord_uid") || "discord:sandbox";
-      const mockUsername = urlParams.get("discord_username") || "Discord Sandbox Trader";
-      const mockEmail = urlParams.get("discord_email") || "sandbox@discord.gg";
-      const mockAvatar = urlParams.get("discord_avatar") || undefined;
-
-      const userProfile: UserProfile = {
-        uid: mockUid,
-        displayName: mockUsername,
-        email: mockEmail,
-        phoneNumber: "",
-        role: "trader",
-        traderId: `EMP-${mockUid.substring(8, 13).toUpperCase()}`,
-        referral_code: `EMP-${mockUid.substring(8, 13).toUpperCase()}`,
-        avatarUrl: mockAvatar,
-        points: 0,
-        accountsPurchased: [],
-        country: "Global",
-        discordHandle: `@${mockUsername.toLowerCase().replace(/\s+/g, "_")}`,
-        bio: "",
-      };
-      saveUser(userProfile);
-      setCurrentUser(userProfile);
-    } else if (discordToken) {
-      // Clean token from the URL immediately
+    const discordSession = urlParams.get("discord_session");
+    if (discordSession) {
+      // Remove the single-use session key before exchanging it.
       const newUrl = window.location.pathname + window.location.hash;
       window.history.replaceState({}, document.title, newUrl);
 
@@ -75,7 +47,8 @@ export default function NavBar() {
           const { auth } = await import("@/lib/firebase/config");
           const { DEFAULT_PURCHASED_ACCOUNTS } = await import("@/lib/utils/auth-store");
 
-          const result = await signInWithCustomToken(auth, discordToken);
+          const customToken = await consumeDiscordSession(discordSession);
+          const result = await signInWithCustomToken(auth, customToken);
           const user = result.user;
 
           const userProfile: UserProfile = {
@@ -92,13 +65,19 @@ export default function NavBar() {
             discordHandle: user.displayName ? `@${user.displayName.toLowerCase().replace(/\s+/g, "_")}` : undefined,
             bio: "",
           };
-          saveUser(userProfile);
+          saveUser(userProfile, { syncFirestore: false });
           setCurrentUser(userProfile);
         } catch (err) {
           console.error("Failed to sign in with Discord custom token:", err);
         }
       })();
     } else {
+      const linkConfirmed = urlParams.get("discord_linked");
+      if (linkConfirmed) {
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete("discord_linked");
+        window.history.replaceState({}, document.title, `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
+      }
       // Check initial user from localStorage
       const user = getStoredUser();
       if (user) {
@@ -131,6 +110,7 @@ export default function NavBar() {
     { name: "Prop Firms", href: "/firms" },
     { name: "Offers", href: "/deals" },
     { name: "Challenges", href: "/challenges" },
+    { name: "Giveaways", href: "/giveaways" },
     { name: "State Hall", href: "/blog" },
     { name: "Compare", href: "/compare" },
   ];

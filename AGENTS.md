@@ -32,3 +32,4 @@ use the editor.
 ## Application architecture
 - Keep the imported Empirial app on its existing Firebase authentication, Firestore, Storage, and Sheets services; do not replace those services with Lovable Cloud because the source project explicitly requires its Firebase setup.
 - Preserve the existing TanStack Start bootstrap and original compatibility adapters instead of introducing a second router or rewriting imported application services.
+- Keep Firebase Admin code in the Node.js `functions/` package and use a local ADC-only bootstrap script for the first admin claim, because the web app and callable admin grant cannot safely bootstrap one.

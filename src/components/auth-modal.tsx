@@ -8,6 +8,7 @@ import {
   saveUser,
   DEFAULT_PURCHASED_ACCOUNTS,
 } from '@/lib/utils/auth-store';
+import { beginDiscordSignInOrLink } from '@/lib/giveaways/firebase';
 
 export function AuthModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -86,20 +87,13 @@ export function AuthModal() {
     }
   };
 
-  const handleDiscordConnect = () => {
+  const handleDiscordConnect = async () => {
     setLoadingProvider('discord');
     setErrorMsg('');
     try {
-      const clientId = '1542933980955943013';
-      const redirectUri = typeof window !== 'undefined'
-        ? `${window.location.protocol}//${window.location.host}/api/auth/discord/callback`
-        : 'https://empirial-bo6vs466p-arsh090s-projects.vercel.app/api/auth/discord/callback';
-
-      const discordAuthUrl = `https://discord.com/oauth2/authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=identify+email`;
-      window.location.href = discordAuthUrl;
+      await beginDiscordSignInOrLink();
     } catch (err: any) {
-      console.error('Discord redirect error:', err);
-      setErrorMsg('Failed to redirect to Discord. Please try again.');
+      setErrorMsg(err instanceof Error ? err.message : 'Discord sign-in is not configured yet.');
       setLoadingProvider(null);
     }
   };

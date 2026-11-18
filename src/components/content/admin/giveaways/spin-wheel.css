@@ -1,0 +1,14 @@
+.giveaway-wheel {
+  background: repeating-conic-gradient(
+    var(--primary) 0deg 18deg,
+    var(--muted) 18deg 36deg
+  );
+  transition: transform 7s cubic-bezier(0.12, 0.72, 0.08, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .giveaway-wheel {
+    transition-duration: 0.01ms;
+  }
+}
