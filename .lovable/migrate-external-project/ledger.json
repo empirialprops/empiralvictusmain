@@ -1,0 +1,97 @@
+{
+  "source": "github",
+  "repository": "https://github.com/empirialprops/empirial-property-hub.git",
+  "capabilities": [
+    {
+      "capability": "application code and routes",
+      "source": "public GitHub repository",
+      "outcome": "Integrated the Empirial Property Hub into the existing TanStack app, preserved its framework versions, and verified the public preview pages.",
+      "status": "verified",
+      "next_action": "No code integration work remains."
+    },
+    {
+      "capability": "database schema",
+      "source": "Firebase Firestore referenced in application code; no schema or security-rules export in repository",
+      "outcome": "Preserved the source app's Firebase integration; no app schema or database migration was performed. Lovable Cloud was provisioned accidentally during investigation, but no app schema or Cloud data was created and the app is not wired to it.",
+      "status": "pending",
+      "next_action": "Firebase configuration and deployed Firestore rules remain unavailable; the provisioned Cloud instance was not removable through available tools."
+    },
+    {
+      "capability": "application records",
+      "source": "Firestore collections; no record export attached",
+      "outcome": "Source-bundled reference data and sanitized public account downloads are present; existing live Firestore records are not included.",
+      "status": "pending",
+      "next_action": "Request sanitized CSV or JSON exports of the existing Firestore collections after the preview."
+    },
+    {
+      "capability": "authentication identities",
+      "source": "Firebase Authentication in source code; no user export attached",
+      "outcome": "Preserved the existing Firebase sign-in integration; no user identities or passwords were copied.",
+      "status": "pending",
+      "next_action": "Confirm Firebase client configuration and test sign-in with an existing Firebase account."
+    },
+    {
+      "capability": "authorization",
+      "source": "Source application role checks and Firebase access behavior; Firebase security rules absent",
+      "outcome": "Source authorization behavior is retained but relies partly on client-side role checks; deployed Firebase access rules were not included for review.",
+      "status": "pending",
+      "next_action": "Review deployed Firestore and Storage rules and replace client-side-only role checks with server-enforced authorization before production use."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Firebase Storage references in source code; no Storage export attached",
+      "outcome": "Existing storage integration is retained; stored user-uploaded files are not part of the repository.",
+      "status": "pending",
+      "next_action": "Verify Firebase Storage configuration and confirm required existing file objects remain accessible."
+    },
+    {
+      "capability": "external providers",
+      "source": "Firebase Authentication, Firestore, Storage, and Google Sheets webhook calls identified in source",
+      "outcome": "Provider integrations are preserved rather than replaced.",
+      "status": "pending",
+      "next_action": "Supply the existing public Firebase configuration and Google Sheets webhook URL through project settings when ready."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "No inbound public HTTP API routes identified in source inventory",
+      "outcome": "No inbound public endpoints identified.",
+      "status": "not_applicable",
+      "next_action": "None identified."
+    },
+    {
+      "capability": "callbacks and webhooks",
+      "source": "Firebase OAuth callbacks and outbound Google Sheets webhook integration",
+      "outcome": "Existing sign-in callbacks and outbound Sheets behavior are retained.",
+      "status": "pending",
+      "next_action": "Verify provider callback URLs and configure the existing Sheets webhook URL."
+    },
+    {
+      "capability": "schedules",
+      "source": "Repository inspection",
+      "outcome": "No scheduled jobs identified.",
+      "status": "not_applicable",
+      "next_action": "None identified."
+    },
+    {
+      "capability": "secrets and configuration",
+      "source": "Source environment variable names; no environment file supplied",
+      "outcome": "No secret values were copied. Firebase client variables and the optional Sheets webhook URL remain unconfigured in this preview.",
+      "status": "pending",
+      "next_action": "Set the existing provider configuration using project settings; do not paste secret values into chat."
+    },
+    {
+      "capability": "cutover",
+      "source": "Existing Firebase project and provider configuration",
+      "outcome": "No provider or production-data cutover performed.",
+      "status": "pending",
+      "next_action": "Confirm the preview against the current Firebase project before publishing or changing traffic."
+    },
+    {
+      "capability": "verification",
+      "source": "Lovable preview and existing Firebase providers",
+      "outcome": "Public pages and existing tests verified in preview; live Firebase sign-in and data paths remain unverified because provider settings were not supplied. Source image files are absent and their original image URLs return not found.",
+      "status": "pending",
+      "next_action": "Verify key routes and representative Firebase-backed flows after configuration is available."
+    }
+  ]
+}

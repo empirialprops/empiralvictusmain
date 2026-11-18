@@ -1,29 +1,31 @@
-# Welcome to your Lovable project
+# Empirial Property Hub
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+EMPIRIAL helps traders compare prop firms, evaluation challenges, offers, payouts, trading platforms, and reviews.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install dependencies and start the app:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+The app uses TanStack Start, React, TypeScript, and Tailwind CSS. Its existing Firebase project provides authentication, Firestore records, and file storage; this clone does not replace those services with a Lovable Cloud database.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Configure these existing Firebase client variables in your local environment or deployment settings:
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+`VITE_GOOGLE_SHEETS_WEBHOOK_URL` optionally enables the source app's Google Sheets sync. The code repository does not include live Firestore records, Firebase security rules, or Firebase Storage files.
+
+## Checks
+
+```sh
+bun test
+```
