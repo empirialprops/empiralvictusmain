@@ -10,13 +10,10 @@ describe('Imported formatting utilities', () => {
  it('skips the missing imported background asset instead of requesting it', () => {
   expect(availableImageUrl('/__l5e/assets-v1/5d32d149-1120-4ab6-bbcd-9f7e996dfb61/original-7626288515399729217.png')).toBeUndefined();
  });
- it('skips the missing imported Velotrade logo instead of requesting it', () => {
-  expect(availableImageUrl('/__l5e/assets-v1/02d5ed83-17ff-478e-8bc6-84220ba28acc/velotrade.svg')).toBeUndefined();
- });
  it('preserves configured external image URLs', () => {
   expect(availableImageUrl('https://cdn.example.com/logo.svg')).toBe('https://cdn.example.com/logo.svg');
  });
- it('removes missing original images from default and Firebase-loaded promotional settings', () => {
+ it('keeps the restored original Velotrade logo from Firebase promotional settings', () => {
   const adConfig = sanitizeAdImages({
    ...DEFAULT_AD_CONFIG,
    logoUrl: '/__l5e/assets-v1/02d5ed83-17ff-478e-8bc6-84220ba28acc/velotrade.svg',
@@ -26,12 +23,13 @@ describe('Imported formatting utilities', () => {
    ...DEFAULT_OFFER_POSTER,
    posterImageUrl: '/__l5e/assets-v1/37a5ad96-0799-4c89-b76a-bc81ab996489/original-2124795473801213245.jpg',
   });
-  expect(adConfig.logoUrl).toBeUndefined();
+  expect(adConfig.logoUrl).toBe('/__l5e/assets-v1/02d5ed83-17ff-478e-8bc6-84220ba28acc/velotrade.svg');
   expect(adConfig.backgroundImageUrl).toBeUndefined();
   expect(posterConfig.posterImageUrl).toBeUndefined();
  });
  it('recognizes every path under the missing original asset host as unavailable', () => {
-  expect(availableImageUrl('https://preview.example/__l5e/assets-v1/02d5ed83-17ff-478e-8bc6-84220ba28acc/velotrade.svg')).toBeUndefined();
+  expect(availableImageUrl('https://preview.example/__l5e/assets-v1/02d5ed83-17ff-478e-8bc6-84220ba28acc/velotrade.svg')).toBe('https://preview.example/__l5e/assets-v1/02d5ed83-17ff-478e-8bc6-84220ba28acc/velotrade.svg');
+  expect(availableImageUrl('https://preview.example/__l5e/assets-v1/5d32d149-1120-4ab6-bbcd-9f7e996dfb61/missing-background.png')).toBeUndefined();
   expect(availableImageUrl(undefined)).toBeUndefined();
  });
 });
